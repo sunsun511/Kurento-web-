@@ -1,0 +1,15 @@
+# 这是一个“备用参考方案”，用于未来在 Linux / WSL2 / 远程服务器上启动 KMS。
+# 按照 Kurento 官方文档，Windows / Mac 上直接跑 KMS Docker 需要额外处理 UDP 端口与 NAT。
+# 因此本文件不作为默认运行方式，而是给后续实验扩展或迁移使用。
+
+services:
+  kms:
+    image: kurento/kurento-media-server:7.3.0
+    container_name: kurento-kms
+    ports:
+      - "8888:8888/tcp"
+      - "5000-5050:5000-5050/udp"
+    environment:
+      KMS_MIN_PORT: 5000
+      KMS_MAX_PORT: 5050
+    restart: unless-stopped

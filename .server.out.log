@@ -1,0 +1,7 @@
+[server] listening at http://0.0.0.0:3000, Kurento => ws://localhost:8888/kurento
+[ws] client connected: client-1
+[ws] client connected: client-2
+[ws] client connected: client-3
+[ws] client closed: client-2
+[ws] client closed: client-3
+[ws] client closed: client-1

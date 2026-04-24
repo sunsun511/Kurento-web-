@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kurento 一对一视频通话实验</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">WebRTC Lab</p>
+        <h1>基于 Kurento 的一对一视频通话实验</h1>
+        <p class="hero-copy">
+          这是一个教学版最小实验界面。两位同学打开同一地址，输入相同房间号后点击“开始通话”，即可通过
+          Kurento Media Server 建立一对一音视频链路。
+        </p>
+      </section>
+
+      <section class="control-panel">
+        <label class="field">
+          <span>实验用户名</span>
+          <input id="nameInput" type="text" placeholder="例如：student-a" />
+        </label>
+
+        <label class="field">
+          <span>房间号</span>
+          <input id="roomInput" type="text" placeholder="例如：lab-room" />
+        </label>
+
+        <div class="actions">
+          <button id="startButton" class="primary" type="button">开始通话</button>
+          <button id="hangupButton" class="secondary" type="button" disabled>挂断</button>
+        </div>
+
+        <div class="status-box">
+          <span class="status-label">当前状态</span>
+          <p id="statusText">等待开始实验</p>
+        </div>
+      </section>
+
+      <section class="video-grid">
+        <article class="video-card">
+          <div class="video-title">
+            <span>本地视频</span>
+            <small>浏览器摄像头</small>
+          </div>
+          <video id="localVideo" autoplay muted playsinline></video>
+        </article>
+
+        <article class="video-card">
+          <div class="video-title">
+            <span>远端视频</span>
+            <small>Kurento 转发结果</small>
+          </div>
+          <video id="remoteVideo" autoplay playsinline></video>
+        </article>
+      </section>
+
+      <section class="tips">
+        <h2>演示提示</h2>
+        <ol>
+          <li>在同一台电脑打开两个浏览器标签页，或在两台电脑打开同一个页面。</li>
+          <li>两边填写相同房间号，不同用户名。</li>
+          <li>如果通过局域网访问页面，请额外准备 HTTPS 与 NAT 穿透配置。</li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
